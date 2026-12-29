@@ -27,6 +27,10 @@ try { zh = localStorage.getItem('adog-lang') === 'zh'; } catch {}
 speak();
 button.addEventListener('click', () => { zh = !zh; speak(); try { localStorage.setItem('adog-lang', zh ? 'zh' : 'en'); } catch {} document.fonts.ready.then(() => refit.forEach(f => f())); });
 
+/* ---------- 剛打開：開頭那一屏的字型到了，才讓文字出現（最多等 2.5 秒） ---------- */
+const root = document.documentElement;
+const dressed = Promise.race([Promise.all($$('#top :is(.fat,h1,nav a,.tx,.born span,.born b)').map(e => { const c = getComputedStyle(e); return document.fonts.load(`${c.fontWeight} 40px ${zh ? c.fontFamily : c.fontFamily.split(',')[0]}`, e.textContent); })).catch(() => {}), new Promise(r => setTimeout(r, 2500))]).then(() => root.classList.remove('wait'));
+
 /* ---------- 一點就下載，同時問要不要贊助飼料 ---------- */
 const ask = $('#ask');
 $$('.get-it').forEach(a => a.addEventListener('click', () => ask.showModal()));
@@ -95,13 +99,15 @@ const letters = (L, dt, pts) => { if (!still) L.forEach(l => { let fx = 0, fy = 
 const pointer = sec => { const m = { x: 0, y: 0, t: -1e9, over: false, hold: 0 }, go = e => { const b = sec.getBoundingClientRect(); m.x = e.clientX - b.x; m.y = e.clientY - b.y; m.t = performance.now(); m.over = true; if (e.pointerType !== 'mouse') m.hold = m.t + 2600; };
   sec.addEventListener('pointermove', go); sec.addEventListener('pointerdown', go); sec.addEventListener('pointerleave', () => m.over = false); m.on = ms => { const n = performance.now(); return m.over && n - m.t < ms || n < m.hold; }; return m; };
 /* 看得到的時候才跑；系統設定「減少動態」時只畫一張靜止的 */
-const loop = (sec, f) => { let live = false, last = 0; const s = t => { if (!live) return; const real = cl((t - last) / 1000 || .016, 0, .5), dt = Math.min(.033, real); last = t; f(t / 1000, dt, real); requestAnimationFrame(s); };
-  const kick = () => { if (still) for (let i = 0; i < 70; i++) f(1, .016); }; if (still) kick(); else new IntersectionObserver(([e]) => { const w = live; live = e.isIntersecting; if (live && !w) requestAnimationFrame(s); }).observe(sec); return kick; };
+const loop = (sec, f) => { let live = false, last = 0; const s = t => { if (!live) return; const real = last ? cl((t - last) / 1000, 0, .5) : .016, dt = Math.min(.033, real); last = t; f(t / 1000, dt, real); requestAnimationFrame(s); };
+  const kick = () => { if (still) for (let i = 0; i < 70; i++) f(1, .016); }; if (still) kick(); else { f(performance.now() / 1000, .001); new IntersectionObserver(([e]) => { const w = live; live = e.isIntersecting; if (live && !w) { last = 0; requestAnimationFrame(s); } }).observe(sec); } return kick; };   // 先排好位置，再等看得到時才動
 const watch = (sec, fit, kick) => { const f = () => { fit(); kick(); }; refit.push(f); new ResizeObserver(f).observe(sec); };
 
+if (!window.POSES) await new Promise(r => document.addEventListener('DOMContentLoaded', r, { once: true }));
+if (!window.POSES) { root.classList.remove('js'); return; }   // 照片沒載到，至少留下載按鈕
 const load = s => new Promise((r, j) => { const i = new Image; i.onload = () => r(i); i.onerror = j; i.src = POSES[s]; });
 const [bite, sit, nap, lie] = await Promise.all(['bite', 'sit', 'nap', 'lie'].map(load));
-await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]);
+await dressed;
 
 /* ---------- 開頭：大臉叼著紅蘿蔔，紅蘿蔔就是下載按鈕 ---------- */
 { const s = $('#top'), pup = new Pup($('.pup', s), { bite }), T = hops[0], car = $('.car', s), tx = $('.tx', s), m = pointer(s);
@@ -119,7 +125,7 @@ await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]
     const y = Y + rise * pup.h * 1.05, M = pup.at(pup.p.M); pup.el.style.transform = `translate(${X}px,${y}px)`;
     car.style.transform = `translate(${X + M[0] - 165}px,${y + M[1] - 52}px) rotate(${-5 + pup.s.hr * 57 + tug * .05 + Math.sin(t * 24) * pup.s.ch * 9}deg) scale(${K})`;
     const a = pup.at([pup.p.L[2], pup.p.L[3]]), b = pup.at([pup.p.R[2], pup.p.R[3]]), R = pup.h * .20; letters(T.L, dt, [[X + a[0], y + a[1], R, 3000, .12], [X + b[0], y + b[1], R, 3000, .12], ...(on ? [[m.x, m.y, 130, 4200]] : [])]); });
-  watch(s, fit, kick);
+  watch(s, fit, kick); s.classList.add('on');
 }
 
 /* ---------- 安裝能幹嘛：跑過來、吃檔案、吐出新的 ---------- */
@@ -128,7 +134,7 @@ await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]
   let W, H, h, floor, x, y = 0, face = -1, hop = null, sq = 0, vs = 0, mode = 'idle', tm = 0, meal = null, wander = 0, wt = 0, idle = 0, pet = 0, talk = 'drop', tt = 6, look = null, lt = 0, bg = 0;
   const F = [['me.heic', 'me.jpg', '<img src="img/thumb.webp" alt="">'], ['song.wav', 'song.m4a', '<svg viewBox="0 0 54 54"><path fill="#d9164a" d="M20 8l28-5v32a8 7 0 1 1-6-7V15l-16 3v24a8 7 0 1 1-6-7z"/></svg>'], ['clip.mov', 'clip.mp4', '<svg viewBox="0 0 54 54"><path fill="#153a86" d="M12 7c0-4 4-5 7-3l26 19c3 2 3 6 0 8L19 50c-3 2-7 1-7-3z"/></svg>']].map(([a, b, i], k) => { const e = document.createElement('button'); e.type = 'button'; e.className = 'file'; e.innerHTML = `<span class="t">${i}</span><span class="n">${a}</span>`; s.append(e); return { e, n: $('.n', e), a, b, k, x: 0, y: 0, vx: 0, vy: 0, r: 0, sc: 1, st: 'home', out: false }; });
   const size = k => k === 'bite' ? h * 1.22 : k === 'nap' ? h * .62 : k === 'lie' ? h * .78 : h, pose = k => pup.set(k, size(k));
-  let top0 = 0; const home = f => { const big = W > 700, w = big ? 150 : 112, y = top0 + (f.k % 2) * (big ? 34 : 10); return W > 1000 ? [W - cl(W / 2 - 600, 32, 1e4) - w * (3 - f.k) + 22, y] : [cl((W - w * 3) / 2, 0, 1e4) + f.k * w + 6, y]; };
+  let top0 = 0; const home = f => { const big = W > 700, w = big ? 150 : Math.min(112, (W - 12) / 3), y = top0 + (f.k % 2) * (big ? 34 : 10); return W > 1000 ? [W - cl(W / 2 - 600, 32, 1e4) - w * (3 - f.k) + 22, y] : [cl((W - w * 3) / 2, 0, 1e4) + f.k * w + 6, y]; };
   const fit = () => { W = s.clientWidth; H = s.clientHeight; const big = W > 700; h = Math.min(H * (big ? .37 : .33), W * .46); floor = H * .95; x ??= W * .42; x = cl(x, h * .5, W - h * .5); top0 = W > 1000 ? H * .12 : T.h.offsetTop + T.h.offsetHeight + 20; pose(pup.k || 'sit'); place(T.L, s); F.forEach(f => { if (f.st === 'home') [f.x, f.y] = home(f); f.e.setAttribute('aria-label', (zh ? '餵我 ' : 'Feed me ') + (f.out ? f.b : f.a)); }); };
   fit();
   const talkTo = (w, t) => { talk = w; tt = t; };
@@ -176,5 +182,6 @@ await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]
     pup.tick(t, dt, { hx: lean * .1, hy: e * .075 + cl(dy / 900, -.4, .2) * .06 * (1 - e), hr: lean * .15 - e * .05, lx: cl(dx / 200, -1, 1), ly: cl(dy / 200 + e, -1, 1), eL: -lean * .2 - e * .16 + Math.sin(t * .9) * .03, eR: -lean * .2 + e * .14 + Math.sin(t * .9 + 1) * .03, sniff: 0, bu: 0, chew: e > .6 ? 1 : 0 }); });
   watch(box, fit, kick);
 }
+document.fonts.addEventListener('loadingdone', () => refit.forEach(f => f()));   // 字型晚到，就再排一次
 document.documentElement.dataset.ready = 1;
 })();

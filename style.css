@@ -40,7 +40,7 @@ section{position:relative}
 .car:focus-visible{border-radius:40px}
 
 /* 開頭 */
-#top{position:relative;height:100svh;min-height:640px;overflow:hidden;isolation:isolate;background:var(--pink);color:var(--wine)}
+#top{position:relative;height:100vh;height:100svh;min-height:640px;overflow:hidden;isolation:isolate;background:var(--pink);color:var(--wine)}
 nav{position:relative;z-index:6;display:flex;align-items:center;gap:0 28px;padding:16px 32px}
 nav .fat{font-size:30px;line-height:1;margin-right:auto;color:#b3123f}
 nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;white-space:nowrap}
@@ -50,16 +50,22 @@ nav a:hover{text-decoration:underline;text-decoration-thickness:4px;text-underli
 h1{font-size:clamp(50px,8.4vw,132px);line-height:.94;text-align:center;color:var(--red);padding-top:2px}
 :lang(zh) h1{font-size:clamp(50px,7.8vw,122px);line-height:1.08}
 #top .tx{position:absolute;left:32px;bottom:30px;width:min(290px,21vw);z-index:4}
-#top .car{position:absolute;left:0;top:0;z-index:4}
+#top .car{position:absolute;left:0;top:0;z-index:4;transform:translate(calc(50vw - 165px),calc(100vh - 220px))}
 .born{position:absolute;right:6vw;bottom:13%;width:clamp(96px,12vw,168px);aspect-ratio:1;display:grid;place-content:center;text-align:center;z-index:3;transform:rotate(9deg);transition:transform .5s cubic-bezier(.3,1.8,.5,1)}
 .born:hover{transform:rotate(-12deg) scale(1.08)}
 .born svg{position:absolute;inset:0;overflow:visible}
 .born span,.born b{position:relative;line-height:1.05}
 .born span{font-size:clamp(14px,1.6vw,21px)}.born b{font-size:clamp(28px,3.4vw,48px);font-weight:400}
 
+/* 剛打開：字型到了，文字才一起出現；阿狗準備好了，蘿蔔和名牌才出現 */
+#top :is(nav,h1,.tx){transition:opacity .25s}
+.wait #top :is(nav,h1,.tx),.wait :is(main,footer){opacity:0}
+.js #top:not(.on) .car{visibility:hidden}
+.js #top:not(.on) .born{transform:rotate(-40deg) scale(0)}
+
 /* 安裝能幹嘛 */
 #jobs{overflow-x:clip;background:var(--butter);color:var(--navy)}
-.play{position:relative;height:min(100svh,860px);min-height:600px;overflow:hidden;isolation:isolate;--fl:25%;background:linear-gradient(to top,var(--butter) var(--fl),var(--sky) 0);padding:clamp(40px,6vw,76px) var(--side) 0}
+.play{position:relative;height:min(100vh,860px);height:min(100svh,860px);min-height:600px;overflow:hidden;isolation:isolate;--fl:25%;background:linear-gradient(to top,var(--butter) var(--fl),var(--sky) 0);padding:clamp(40px,6vw,76px) var(--side) 0}
 .play::after{content:"";position:absolute;left:0;right:0;bottom:var(--fl);height:14px;background:#fff;z-index:-1}
 .file{position:absolute;left:0;top:0;width:128px;padding:9px 9px 8px;background:#fff;border-radius:22px;cursor:grab;touch-action:none;z-index:6;text-align:center;font-weight:800;font-size:16px;line-height:1.3;color:var(--navy);box-shadow:0 5px 0 #153a8626}
 .file:active{cursor:grabbing}
@@ -68,6 +74,7 @@ h1{font-size:clamp(50px,8.4vw,132px);line-height:.94;text-align:center;color:var
 .file svg{width:54px}
 .file.new{color:#3c0508;background:#ffd84f}
 .say{position:absolute;left:0;top:0;background:#fff;border-radius:24px;padding:10px 20px;font-weight:800;font-size:20px;white-space:nowrap;z-index:7;transition:opacity .15s;pointer-events:none}
+.say:empty{opacity:0}
 .say::after{content:"";position:absolute;left:50%;top:100%;width:20px;height:15px;margin:-1px 0 0 -10px;background:#fff;clip-path:polygon(0 0,100% 0,35% 100%)}
 .bang{position:absolute;left:0;top:0;font:400 110px/1 "Bagel Fat One",sans-serif;color:var(--red);-webkit-text-stroke:16px #fff;paint-order:stroke fill;pointer-events:none;z-index:7;opacity:0}
 
@@ -196,3 +203,5 @@ figcaption{font-size:17px}
 dialog{grid-template-columns:minmax(0,1fr);padding:22px 24px 16px;border-radius:36px}dialog>img{width:112px;margin:auto}
 }
 @media(max-width:370px){nav a{font-size:14.5px}}
+
+@media(max-width:345px){nav a{font-size:12.5px}}
