@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Meet A DOG</title>
+<meta name="description" content="A DOG is a black rabbit born in 2025, and a small desktop pet for your Mac.">
+<meta name="theme-color" content="#ffb1cd">
+<link rel="icon" href="img/icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Chiron+GoRound+TC:wght@700;800;900&family=M+PLUS+Rounded+1c:wght@700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="carrot" viewBox="0 0 330 104" overflow="visible"><g fill="#36a852"><path d="M62 50C38 44 20 22 24 6c20 0 38 18 44 38z"/><path d="M60 54C34 60 10 50 2 36c16-10 42-4 60 12z"/><path d="M62 58C46 78 22 84 10 78c4-18 28-30 50-26z"/></g><path fill="#ff8a2b" stroke="#fff" stroke-width="7" stroke-linejoin="round" paint-order="stroke" d="M58 52c0-28 22-44 54-42 74 4 160 18 206 36 8 4 8 10 0 13-48 19-134 34-206 37-32 1-54-16-54-44z"/><path d="M112 12c6 8 6 14 4 20M150 92c-5-7-5-13-3-18M232 24c5 6 5 10 3 15M262 78c-4-5-4-9-2-13" fill="none" stroke="#d9630c" stroke-width="5" stroke-linecap="round"/></symbol></svg>
+
+<header id="top">
+<nav aria-label="Page">
+<span class="fat">A DOG</span>
+<a href="#jobs" data-zh="會做什麼">What I do</a>
+<a href="#photos" data-zh="照片">Photos</a>
+<a href="#install" data-zh="安裝">Install</a>
+<a href="#risk" data-zh="有風險嗎">Is it risky?</a>
+<a href="#snacks" data-zh="贊助食物">Snacks</a>
+<button id="lang" type="button" lang="zh-Hant">中文</button>
+</nav>
+<h1 class="hop" data-lines="I'm A DOG.|I'm a rabbit." data-lines-zh="我叫阿狗，|我是兔子。">I'm A DOG. I'm a rabbit.</h1>
+<p class="tx" data-zh="我也住在 Mac 的桌面上。點我一下，我幫你記住網頁；檔案丟給我，我幫你轉檔。">I also live on your Mac's desktop. Click me to save a web page. Drop a file on me and I'll convert it.</p>
+<div class="born"><svg viewBox="-60 -60 120 120" aria-hidden="true"><circle cx="42.0" cy="0.0" r="21" fill="#fff"/><circle cx="34.0" cy="24.7" r="21" fill="#fff"/><circle cx="13.0" cy="39.9" r="21" fill="#fff"/><circle cx="-13.0" cy="39.9" r="21" fill="#fff"/><circle cx="-34.0" cy="24.7" r="21" fill="#fff"/><circle cx="-42.0" cy="0.0" r="21" fill="#fff"/><circle cx="-34.0" cy="-24.7" r="21" fill="#fff"/><circle cx="-13.0" cy="-39.9" r="21" fill="#fff"/><circle cx="13.0" cy="-39.9" r="21" fill="#fff"/><circle cx="34.0" cy="-24.7" r="21" fill="#fff"/><circle cx="42.0" cy="0.0" r="15.5" fill="#ffd84f"/><circle cx="34.0" cy="24.7" r="15.5" fill="#ffd84f"/><circle cx="13.0" cy="39.9" r="15.5" fill="#ffd84f"/><circle cx="-13.0" cy="39.9" r="15.5" fill="#ffd84f"/><circle cx="-34.0" cy="24.7" r="15.5" fill="#ffd84f"/><circle cx="-42.0" cy="0.0" r="15.5" fill="#ffd84f"/><circle cx="-34.0" cy="-24.7" r="15.5" fill="#ffd84f"/><circle cx="-13.0" cy="-39.9" r="15.5" fill="#ffd84f"/><circle cx="13.0" cy="-39.9" r="15.5" fill="#ffd84f"/><circle cx="34.0" cy="-24.7" r="15.5" fill="#ffd84f"/><circle r="44" fill="#ffd84f"/></svg><span data-zh="出生">Born in</span><b class="fat">2025</b></div>
+<div class="pup" role="img" aria-label="A DOG, a black rabbit with a white nose, holding a carrot" data-zh-label="黑兔子阿狗，白鼻子，嘴裡叼著紅蘿蔔"><canvas></canvas></div>
+<a class="car fat get-it" href="A-DOG.zip" download="A DOG.zip"><svg viewBox="0 0 330 104" aria-hidden="true"><use href="#carrot"/></svg><span data-zh="下載 Mac 版">Download for Mac</span></a>
+</header>
+
+<main>
+<section id="jobs">
+<div class="play">
+<h2 class="hop" data-lines="What I do all day" data-lines-zh="我每天在做什麼">What I do all day</h2>
+<div class="pup"><canvas aria-hidden="true"></canvas></div>
+<div class="bang" aria-hidden="true">!</div>
+<div class="say" role="status"></div>
+</div>
+<div class="looks">
+<h3 data-zh="看我就知道 Mac 在忙什麼">One look at me and you know</h3>
+<ul>
+<li><button type="button" data-look="sit"><span class="pic"><img src="img/sit.webp" width="907" height="744" alt="" loading="lazy"></span><span data-zh="平常">A normal day</span></button></li>
+<li><button type="button" data-look="bite"><span class="pic"><img src="img/bite.webp" width="1059" height="1380" alt="" loading="lazy"></span><span data-zh="嘴裡有檔案">Mouth full of files</span></button></li>
+<li><button type="button" data-look="lie"><span class="pic low"><img src="img/lie.webp" width="941" height="564" alt="" loading="lazy"><b style="left:46%;top:-30%" aria-hidden="true">!</b></span><span data-zh="有事提醒你">You have something soon</span></button></li>
+<li><button type="button" data-look="nap"><span class="pic low"><img src="img/nap.webp" width="857" height="408" alt="" loading="lazy"><b class="z" style="left:86%;top:-4%" aria-hidden="true">z</b><b class="z" style="left:94%;top:-32%;font-size:46px" aria-hidden="true">Z</b></span><span data-zh="電腦很閒，我睡了">Your Mac is idle, so I'm asleep</span></button></li>
+</ul>
+</div>
+<dl class="list">
+<div><dt data-zh="記網頁">Remember web pages</dt><dd data-zh="在 Safari 或 Chrome 點我一下，我就記住那一頁，你可以放心關掉。記過的我會說記過了。">Click me in Safari or Chrome and I'll keep the page, so you can close it. If I already have it, I'll say so.</dd></div>
+<div><dt data-zh="轉檔">Convert files</dt><dd data-zh="照片、PDF、影片、聲音都可以丟給我。">Drop photos, PDFs, videos or audio on me and pick a format.</dd></div>
+<div><dt data-zh="壓縮">Compress files</dt><dd data-zh="什麼都能包成 ZIP，照片、PDF 和影片還能變小。">I can zip anything, and make photos, PDFs and videos smaller.</dd></div>
+<div><dt data-zh="叼著檔案">Hold files</dt><dd data-zh="先放我嘴裡，要用的時候再拖出去。">I'll keep them in my mouth until you drag them back out.</dd></div>
+<div><dt data-zh="提醒你">Remind you</dt><dd data-zh="行事曆上的事，開始前 10 分鐘叫你。硬碟快滿、電池快沒電、電腦太燙，我也會說。">I'll nudge you 10 minutes before anything on your calendar, and when your disk is nearly full, your battery is low or your Mac runs hot.</dd></div>
+<div><dt data-zh="跑步">Run</dt><dd data-zh="選單列上有我的小剪影，電腦越忙，我跑得越快。">A tiny me runs in your menu bar. The busier your Mac, the faster I go.</dd></div>
+</dl>
+</section>
+
+<section id="photos" class="pad">
+<h2 data-zh="我的照片">Photos of me</h2>
+<div class="album">
+<div class="row"><figure><img src="img/p-n3.webp" width="608" height="760" alt="A close-up of A DOG with a white nose and one big eye" loading="lazy"><figcaption data-zh="先跟鼻子打招呼">Hello from my nose</figcaption></figure><figure class=w><img src="img/p-4.webp" width="760" height="608" alt="A DOG lying down with both ears up" loading="lazy"><figcaption data-zh="在聽">Listening</figcaption></figure><figure><img src="img/p-8.webp" width="608" height="760" alt="A DOG sitting up with a full mouth" loading="lazy"><figcaption data-zh="嘴巴很忙">Mouth full</figcaption></figure><figure><img src="img/p-n5.webp" width="608" height="760" alt="A DOG looking sideways at the camera" loading="lazy"><figcaption data-zh="不太滿意">Not impressed</figcaption></figure></div>
+<div class="row"><figure class=w><img src="img/p-9.webp" width="760" height="608" alt="A DOG stretched out in front of the cage" loading="lazy"><figcaption data-zh="下班">Off the clock</figcaption></figure><figure><img src="img/p-n6.webp" width="608" height="760" alt="A DOG sniffing the fingers of an open hand" loading="lazy"><figcaption data-zh="給我的嗎？">Is that for me?</figcaption></figure><figure><img src="img/p-3.webp" width="608" height="760" alt="A DOG walking toward the camera" loading="lazy"><figcaption data-zh="你手上是什麼">What have you got?</figcaption></figure><figure><img src="img/p-n8.webp" width="608" height="760" alt="A DOG from behind, with the head tucked under a sofa" loading="lazy"><figcaption data-zh="你看不到我">You can't see me</figcaption></figure></div>
+<div class="row"><figure><img src="img/p-n2.webp" width="608" height="760" alt="A DOG from behind, one eye on the camera" loading="lazy"><figcaption data-zh="我還是看得到你">I can still see you</figcaption></figure><figure><img src="img/p-n1.webp" width="608" height="760" alt="A DOG sitting next to a wooden cabinet" loading="lazy"><figcaption data-zh="坐好">Just sitting</figcaption></figure><figure class=w><img src="img/p-n4.webp" width="760" height="608" alt="A DOG crouched on the floor, seen from the side" loading="lazy"><figcaption data-zh="全身照">All of me</figcaption></figure></div>
+</div>
+</section>
+
+<section id="install" class="pad">
+<h2 data-zh="裝之前，先看包裝背面">Before you open me, read the back of the bag</h2>
+<div class="bag">
+<div class="lid"><b class="fat" data-zh="阿狗">A DOG</b><span data-zh="一隻兔子，Mac 用，淨重 2 MB">One rabbit, for Mac. Net weight 2 MB</span></div>
+<div class="cols">
+<div class="stack">
+<div class="fit"><h3 data-zh="能裝在哪">Where can you install me?</h3>
+<ul>
+<li><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#36a852"/><path d="m8 16 5 5 10-12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-zh="macOS 14 以上的 Mac，Apple 晶片和 Intel 都可以。">Macs with macOS 14 or newer, with an Apple chip or Intel.</span></li>
+<li><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#d9164a"/><path d="m9 9 12 12M21 9 9 21" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg><span data-zh="Windows、iPhone、iPad 和 Android 不行。">Not Windows, iPhone, iPad or Android.</span></li>
+</ul>
+<p style="margin-top:8px" data-zh="不確定版本的話，看蘋果選單裡的「關於這台 Mac」。">Not sure? Open the Apple menu and choose About This Mac.</p></div>
+<div id="steps"><h3 data-zh="怎麼裝">How to install</h3>
+<ol>
+<li><span data-zh="把 A DOG.zip 解壓縮。用 Safari 下載的話，可能已經自動解好了。">Unzip A DOG.zip. Safari may have done it for you.</span></li>
+<li><span data-zh="點兩下 A DOG。Mac 會說不能打開，關掉那個視窗就好，別把我丟到垃圾桶。">Double-click A DOG. Your Mac will say it can't open me. Close that message, but don't move me to the Trash.</span></li>
+<li><span data-zh="到「系統設定 > 隱私權與安全性」往下滑，按「強制打開」。只要做一次。">Go to System Settings > Privacy &amp; Security, scroll down and click Open Anyway. You only do this once.</span></li>
+</ol></div>
+<div class="get"><a class="car long fat get-it" style="--w:min(390px,76vw)" href="A-DOG.zip" download="A DOG.zip"><svg viewBox="0 0 330 104" aria-hidden="true"><use href="#carrot"/></svg><span data-zh="下載 A DOG.zip">Download A DOG.zip</span></a><span>2 MB</span></div>
+</div>
+<div class="facts">
+<h3 data-zh="檔案裡有什麼">What's in the file</h3>
+<p><span data-zh="解壓縮後">Unzipped</span><b>3.4 MB</b></p>
+<table>
+<tr><td data-zh="程式">The program</td><td>57.5%</td></tr>
+<tr><td data-zh="圖示">My icon</td><td>32.5%</td></tr>
+<tr><td data-zh="我的五張照片">Five photos of me</td><td>9.9%</td></tr>
+<tr><td data-zh="名牌和簽章">Name tag and signature</td><td>0.1%</td></tr>
+</table>
+<table>
+<tr><td data-zh="廣告">Ads</td><td>0</td></tr>
+<tr><td data-zh="要註冊的帳號">Accounts to sign up for</td><td>0</td></tr>
+<tr><td data-zh="追蹤">Tracking</td><td>0</td></tr>
+<tr><td data-zh="連網">Internet use</td><td>0</td></tr>
+</table>
+<small data-zh="我自己不會連網。你點清單裡的網頁時，是用你的瀏覽器打開。">I never go online myself. When you click a saved page, your own browser opens it.</small>
+</div>
+</div>
+<div id="risk">
+<h2 data-zh="會有風險嗎？">Is it risky?</h2>
+<p data-zh="有一點，所以先講清楚，你再決定。">A little. Here's all of it, so you can decide.</p>
+<div class="risks">
+<div><h3 data-zh="Apple 沒檢查過我">Apple hasn't checked me</h3><p data-zh="我是自己做的，沒有送 Apple 認證，所以第一次打開會被擋。請只打開你信任的人給你的檔案。">I'm homemade and not approved by Apple, which is why your Mac blocks me the first time. Only open a copy from someone you trust.</p></div>
+<div><h3 data-zh="我還很新">I'm new at this</h3><p data-zh="到目前為止只在一台 Mac 上跑過，可能還有小問題。">So far I've only run on one Mac, so you may find a bug.</p></div>
+<div><h3 data-zh="我不會改你的原檔">I leave your originals alone</h3><p data-zh="轉好或壓好的是新檔案，放在原檔旁邊。">Converted and compressed files are new ones, saved next to the original.</p></div>
+<div><h3 data-zh="我會問你權限">I'll ask for permission</h3><p data-zh="行事曆：Mac 會寫「完整取用」，但我只看不改。瀏覽器：你點我時，我只看那一頁的網址和標題。不想給可以拒絕，其他功能照常。">Calendar: your Mac calls it full access, but I only read it. Browser: when you click me, I read that page's address and title. Say no if you like. The rest still works.</p></div>
+<div><h3 data-zh="我記的東西留在你的 Mac">What I remember stays on your Mac</h3><p><span data-zh="網址和叼著的檔案清單都在這個資料夾：">Saved pages and the list of files I'm holding live in this folder:</span> <code>~/Library/Application Support/AgouPet</code></p></div>
+<div><h3 data-zh="不想要我了">If you change your mind</h3><p data-zh="從選單列讓我回家，再把我拖到垃圾桶。想清乾淨，就把左邊說的那個資料夾也丟掉。">Send me home from the menu bar, then drag me to the Trash. To clear everything, delete that folder too.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="snacks">
+<div class="ask">
+<h2 data-zh="歡迎贊助阿狗的食物">Buy me a snack</h2>
+<p data-zh="如果我有幫上忙，歡迎贊助我的飯錢，私訊我家人的 IG 就可以。">If I've been useful, you're welcome to chip in for my food. Just send my human a message on Instagram.</p>
+<a class="go" href="https://www.instagram.com/chang.31_/" target="_blank" rel="noopener" data-zh="私訊 IG">Message on Instagram</a>
+<div class="ig fat">@chang.31_</div>
+</div>
+<div class="eat"><div class="pup" role="img" aria-label="A DOG eating from a bowl" data-zh-label="阿狗在吃碗裡的東西"><canvas></canvas></div><svg class="bowl" viewBox="0 0 330 118" aria-hidden="true"><g stroke="#fff" stroke-width="10" stroke-linejoin="round" paint-order="stroke"><path d="M46 32c-5-20 16-32 32-22 7-17 36-18 44-2 14-13 38-7 42 8 14-13 40-9 46 6 17-9 40-2 40 13 14-6 32 0 34 12z" fill="#36a852"/><path d="M20 30h290l-24 78a11 11 0 0 1-11 8H55a11 11 0 0 1-11-8z" fill="#d9164a"/></g><path d="M20 30h290l-5 15H25z" fill="#8c0f33"/><text x="165" y="96" text-anchor="middle" class="fat" font-size="46" fill="#fff" id="bowl">A DOG</text></svg></div>
+</section>
+</main>
+
+<dialog id="ask" aria-labelledby="ask-title">
+<img src="img/bite.webp" width="1059" height="1380" alt="">
+<div><h2 id="ask-title" data-zh="我來了！">I'm on my way!</h2>
+<p data-zh="檔案正在下載。要不要順便贊助阿狗的飼料？私訊我家人的 IG 就可以。">Your download has started. Would you like to chip in for my food? Just message my human on Instagram.</p>
+<div class="ig fat">@chang.31_</div>
+<div class="get"><a class="go" href="https://www.instagram.com/chang.31_/" target="_blank" rel="noopener" data-zh="私訊 IG">Message on Instagram</a>
+<button type="button" id="later" data-zh="先不用，教我怎麼裝">Not now, show me how to install</button></div></div>
+</dialog>
+<footer data-zh="阿狗 Mac 版 1.0。兔子本人生於 2025。">A DOG for Mac 1.0. The actual rabbit was born in 2025.</footer>
+<script src="poses.js"></script>
+<script src="adog.js"></script>
+</body>
+</html>
